@@ -29,6 +29,30 @@ app = Flask(__name__)
 app.secret_key = "school-secret-key-2024"   # required for flash messages
 
 
+# ── Reverse-proxy support ─────────────────────────────────────────────────────
+# If your app runs behind a proxy with a URL prefix (e.g. /proxy/5000/),
+# set PROXY_PREFIX below.
+# Leave it as "" for normal local development at localhost:5000.
+
+PROXY_PREFIX = "/proxy/5000"   # ← change port number if needed, or set "" for local
+
+class _ReverseProxied:
+    def __init__(self, app, prefix):
+        self.app    = app
+        self.prefix = prefix.rstrip("/")
+
+    def __call__(self, environ, start_response):
+        if self.prefix:
+            environ["SCRIPT_NAME"] = self.prefix
+            path = environ.get("PATH_INFO", "")
+            if path.startswith(self.prefix):
+                environ["PATH_INFO"] = path[len(self.prefix):] or "/"
+        return self.app(environ, start_response)
+
+app.wsgi_app = _ReverseProxied(app.wsgi_app, PROXY_PREFIX)
+# ─────────────────────────────────────────────────────────────────────────────
+
+
 # ══════════════════════════════════════════════════════════════════
 # Route 0 — Dashboard  (PRE-WRITTEN: study this as a model)
 # ══════════════════════════════════════════════════════════════════

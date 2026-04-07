@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}School Management{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a class="nav-brand" href="{{ url_for('index') }}">🏫 School MS</a>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}"           class="{% if request.endpoint == 'index' %}active{% endif %}">Dashboard</a>
+      <a href="{{ url_for('list_students') }}"   class="{% if 'student' in request.endpoint %}active{% endif %}">Students</a>
+      <a href="{{ url_for('list_teachers') }}"   class="{% if 'teacher' in request.endpoint %}active{% endif %}">Teachers</a>
+      <a href="{{ url_for('grade_calculator') }}" class="{% if request.endpoint == 'grade_calculator' %}active{% endif %}">Grade Calc</a>
+      <a href="{{ url_for('roster') }}"          class="{% if request.endpoint == 'roster' %}active{% endif %}">Roster</a>
+    </div>
+  </nav>
+
+  <!-- Flash messages -->
+  <div class="flash-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">
+          {{ message }}
+          <button class="flash-close" onclick="this.parentElement.remove()">×</button>
+        </div>
+      {% endfor %}
+    {% endwith %}
+  </div>
+
+  <!-- Page content -->
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <p>School Management System — Python Class Project</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Grade Calculator — School MS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Grade Calculator</h1>
+  <p class="subtitle">Enter exam scores to calculate average and letter grade</p>
+</div>
+
+<div class="calc-layout">
+
+  <!-- Input form -->
+  <div class="form-card">
+    <form method="POST" action="{{ url_for('grade_calculator') }}">
+      <div class="form-group">
+        <label for="scores">Scores (comma-separated)</label>
+        <input type="text" id="scores" name="scores"
+               class="form-control"
+               placeholder="e.g. 85, 90, 78, 92, 88"
+               required />
+        <small class="form-hint">Enter numbers between 0 and 100, separated by commas.</small>
+      </div>
+      <button type="submit" class="btn btn-primary">Calculate</button>
+    </form>
+  </div>
+
+  <!-- Result card — only shown after POST -->
+  {% if result %}
+  <div class="card result-card">
+    <h2>Results</h2>
+    <div class="result-grid">
+      <div class="result-item">
+        <div class="result-value grade-letter">{{ result.grade }}</div>
+        <div class="result-label">Letter Grade</div>
+      </div>
+      <div class="result-item">
+        <div class="result-value">{{ result.average }}</div>
+        <div class="result-label">Average Score</div>
+      </div>
+      <div class="result-item">
+        <div class="result-value text-success">{{ result.highest }}</div>
+        <div class="result-label">Highest Score</div>
+      </div>
+      <div class="result-item">
+        <div class="result-value text-danger">{{ result.lowest }}</div>
+        <div class="result-label">Lowest Score</div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

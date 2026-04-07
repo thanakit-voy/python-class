@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Class Roster — School MS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Class Roster</h1>
+  <p class="subtitle">Students enrolled in each subject</p>
+</div>
+
+{% if not roster %}
+  <div class="empty-state">
+    <p>No enrollment data found.</p>
+  </div>
+{% else %}
+  <div class="roster-grid">
+    {% for subject, names in roster.items() %}
+    <div class="card roster-card">
+      <div class="roster-header">
+        <h2>{{ subject }}</h2>
+        <span class="badge badge-info">{{ names|length }} student{{ 's' if names|length != 1 }}</span>
+      </div>
+      <ul class="roster-list">
+        {% for name in names %}
+          <li>{{ name }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

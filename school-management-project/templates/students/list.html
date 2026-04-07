@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Students — School MS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Students</h1>
+  <a href="{{ url_for('add_student') }}" class="btn btn-primary">+ Add Student</a>
+</div>
+
+{% if not students %}
+  <div class="empty-state">
+    <p>No students found. <a href="{{ url_for('add_student') }}">Add the first one!</a></p>
+  </div>
+{% else %}
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Grade</th>
+          <th>GPA</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td><code>STU-{{ "%06d"|format(s.id) }}</code></td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.age }}</td>
+          <td>{{ s.grade_level }}</td>
+          <td>
+            <span class="gpa-badge gpa-{{ 'high' if s.gpa >= 3.5 else ('mid' if s.gpa >= 2.5 else 'low') }}">
+              {{ "%.2f"|format(s.gpa) }}
+            </span>
+          </td>
+          <td>
+            {% if s.gpa >= 3.5 %}
+              <span class="badge badge-success">Honor Roll</span>
+            {% else %}
+              <span class="badge badge-neutral">Regular</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ url_for('student_profile', student_id=s.id) }}" class="btn btn-sm btn-outline">View</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="table-count">{{ students|length }} student(s) total</p>
+{% endif %}
+{% endblock %}

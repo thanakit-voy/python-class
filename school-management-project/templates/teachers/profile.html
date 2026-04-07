@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ teacher.name }} — School MS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <a href="{{ url_for('list_teachers') }}" class="back-link">← Back to Teachers</a>
+    <h1>{{ teacher.name }}</h1>
+    <code class="student-id">{{ teacher.format_id() }}</code>
+  </div>
+  <span class="badge badge-lg
+    {% if teacher.years_experience >= 15 %}badge-success
+    {% elif teacher.years_experience >= 5 %}badge-info
+    {% else %}badge-neutral{% endif %}">
+    {{ teacher.get_seniority() }} Teacher
+  </span>
+</div>
+
+<div class="profile-grid profile-grid-2">
+  <div class="card">
+    <h2>Teacher Info</h2>
+    <dl class="info-list">
+      <dt>Full Name</dt>          <dd>{{ teacher.name }}</dd>
+      <dt>Age</dt>                <dd>{{ teacher.age }}</dd>
+      <dt>Email</dt>              <dd><a href="mailto:{{ teacher.email }}">{{ teacher.email }}</a></dd>
+      <dt>Subject</dt>            <dd>{{ teacher.subject }}</dd>
+      <dt>Years of Experience</dt><dd>{{ teacher.years_experience }} year{{ 's' if teacher.years_experience != 1 }}</dd>
+      <dt>Seniority Level</dt>    <dd>{{ teacher.get_seniority() }}</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>Introduction</h2>
+    <blockquote class="quote">{{ teacher.introduce() }}</blockquote>
+    <p class="muted" style="margin-top:1rem;">
+      <strong>__str__:</strong> <code>{{ teacher }}</code>
+    </p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — School MS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <p class="subtitle">Welcome to the School Management System</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon">👩‍🎓</div>
+    <div class="stat-value">{{ stats.total_students }}</div>
+    <div class="stat-label">Total Students</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">👨‍🏫</div>
+    <div class="stat-value">{{ stats.total_teachers }}</div>
+    <div class="stat-label">Total Teachers</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">📊</div>
+    <div class="stat-value">{{ stats.average_gpa }}</div>
+    <div class="stat-label">Average GPA</div>
+  </div>
+  <div class="stat-card highlight">
+    <div class="stat-icon">🏆</div>
+    <div class="stat-value">{{ stats.honor_roll_count }}</div>
+    <div class="stat-label">Honor Roll</div>
+  </div>
+</div>
+
+<div class="quick-links">
+  <h2>Quick Actions</h2>
+  <div class="link-grid">
+    <a href="{{ url_for('list_students') }}" class="link-card">
+      <span class="link-icon">📋</span>
+      <span>View All Students</span>
+    </a>
+    <a href="{{ url_for('add_student') }}" class="link-card">
+      <span class="link-icon">➕</span>
+      <span>Add New Student</span>
+    </a>
+    <a href="{{ url_for('list_teachers') }}" class="link-card">
+      <span class="link-icon">📋</span>
+      <span>View All Teachers</span>
+    </a>
+    <a href="{{ url_for('add_teacher') }}" class="link-card">
+      <span class="link-icon">➕</span>
+      <span>Add New Teacher</span>
+    </a>
+    <a href="{{ url_for('grade_calculator') }}" class="link-card">
+      <span class="link-icon">🧮</span>
+      <span>Grade Calculator</span>
+    </a>
+    <a href="{{ url_for('roster') }}" class="link-card">
+      <span class="link-icon">📅</span>
+      <span>Class Roster</span>
+    </a>
+  </div>
+</div>
+{% endblock %}

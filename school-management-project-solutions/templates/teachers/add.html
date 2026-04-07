@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Add Teacher — School MS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <a href="{{ url_for('list_teachers') }}" class="back-link">← Back to Teachers</a>
+    <h1>Add New Teacher</h1>
+  </div>
+</div>
+
+<div class="form-card">
+  <form method="POST" action="{{ url_for('add_teacher') }}">
+
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name"
+             placeholder="e.g. Ms. Sara Lee" class="form-control" required />
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age"
+               placeholder="e.g. 35" min="20" max="100" class="form-control" required />
+      </div>
+      <div class="form-group">
+        <label for="years_experience">Years of Experience</label>
+        <input type="number" id="years_experience" name="years_experience"
+               placeholder="e.g. 8" min="0" max="60" class="form-control" required />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email"
+             placeholder="e.g. sara.lee@school.edu" class="form-control" required />
+    </div>
+
+    <div class="form-group">
+      <label for="subject">Subject</label>
+      <input type="text" id="subject" name="subject"
+             placeholder="e.g. Mathematics" class="form-control" required />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Add Teacher</button>
+      <a href="{{ url_for('list_teachers') }}" class="btn btn-outline">Cancel</a>
+    </div>
+
+  </form>
+</div>
+{% endblock %}
